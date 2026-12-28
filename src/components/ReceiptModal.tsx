@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { findMatchingMemberAccount, parseCustomerAccount } from '../lib/customerAccountUtils';
 import { buildWhatsAppReceiptUrl } from '../lib/format';
 import type { PointSettingsConfig } from '../lib/pointAndGeneralConfig';
+import { buildEscPosSaleReceipt, sendRawEscPos } from '../lib/printerHardware';
 import { printElement, type PrintDesignConfig } from '../lib/printUtils';
 import type { Customer, ModuleRecord, Sale, StoreProfile } from '../types';
 import { FakturPenjualanDoc, StrukThermalDoc } from './PrintDocuments';
@@ -41,6 +42,7 @@ export function ReceiptModal({
   });
   const [sendingEReceipt, setSendingEReceipt] = useState(false);
   const [eReceiptSent, setEReceiptSent] = useState(false);
+  const [printStatus, setPrintStatus] = useState<string>('');
   const printRef = useRef<HTMLDivElement>(null);
 
   const parsedAccounts = useMemo(
@@ -79,21 +81,37 @@ export function ReceiptModal({
     footer: docMode === 'faktur' ? design.fakturThanks : design.strukNotice.replace(/\n/g, ' '),
   });
 
-  const handlePrint = () => {
+  const handlePrint = async () => {
+    setPrintStatus('');
     if (docMode === 'faktur') {
       printElement(printRef.current, {
         title: `Faktur ${sale.invoiceNo} — ${design.fakturStoreName || store.name}`,
         pageSize: 'A4 landscape',
         margin: '8mm',
       });
-    } else {
-      const mm = design.strukPaperSize === '80mm' ? '80mm' : '58mm';
-      printElement(printRef.current, {
-        title: `Struk ${sale.invoiceNo} — ${design.strukStoreName || store.name}`,
-        pageSize: `${mm} auto`,
-        margin: '2mm',
-      });
+      return;
     }
+
+    const pType = design.printerType;
+    if (pType === 'thermal_usb' || pType === 'thermal_serial' || pType === 'thermal_bluetooth') {
+      const bytes = buildEscPosSaleReceipt(sale, store, design);
+      const res = await sendRawEscPos(bytes, pType, {
+        vendorId: design.printerUsbVendorId,
+        productId: design.printerUsbProductId,
+        baudRate: design.printerSerialBaudRate,
+      });
+      if (res.ok) {
+        setPrintStatus(res.msg);
+        return;
+      }
+    }
+
+    const mm = design.strukPaperSize === '80mm' ? '80mm' : '58mm';
+    printElement(printRef.current, {
+      title: `Struk ${sale.invoiceNo} — ${design.strukStoreName || store.name}`,
+      pageSize: `${mm} auto`,
+      margin: '2mm',
+    });
   };
 
   const handleSendEReceiptClick = async () => {
@@ -256,10 +274,15 @@ export function ReceiptModal({
         )}
 
         {/* Action Footer */}
+        {printStatus && (
+          <div className="px-4 sm:px-5 py-2 bg-emerald-50 border-t border-emerald-200 text-[11.5px] font-semibold text-emerald-800 no-print">
+            {printStatus}
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-2.5 px-4 sm:px-5 py-3.5 border-t border-slate-200 bg-white no-print">
           <button
             type="button"
-            onClick={handlePrint}
+            onClick={() => void handlePrint()}
             className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#126AB2] rounded-lg hover:bg-[#0E5590] transition-colors whitespace-nowrap"
           >
             <Printer className="w-4 h-4" />

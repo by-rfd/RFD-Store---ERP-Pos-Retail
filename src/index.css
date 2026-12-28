@@ -226,7 +226,8 @@
   }
 
   .print-barcode-card,
-  .print-shelf-tag {
+  .print-shelf-tag,
+  .rfd-receipt-watermark {
     break-inside: avoid;
     page-break-inside: avoid;
     -webkit-print-color-adjust: exact !important;

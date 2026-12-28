@@ -37,9 +37,22 @@ export interface PrintDesignConfig {
   reportLeftSignerLabel?: string;
   reportRightSignerLabel?: string;
   // Printer & Cetak Langsung
-  printerType?: 'thermal_bluetooth' | 'thermal_usb' | 'network_ip' | 'system_default';
+  printerType?: 'thermal_bluetooth' | 'thermal_usb' | 'thermal_serial' | 'network_ip' | 'system_default';
   printerDeviceName?: string;
   printerIpAddress?: string;
+  printerUsbVendorId?: number;
+  printerUsbProductId?: number;
+  printerSerialBaudRate?: number;
+  printerSavedList?: Array<{
+    id: string;
+    name: string;
+    type: 'thermal_bluetooth' | 'thermal_usb' | 'thermal_serial' | 'network_ip' | 'system_default';
+    paperSize: '58mm' | '80mm';
+    ipAddress?: string;
+    vendorId?: number;
+    productId?: number;
+    baudRate?: number;
+  }>;
   autoPrintStruk?: boolean;
   autoPrintFaktur?: boolean;
 }
