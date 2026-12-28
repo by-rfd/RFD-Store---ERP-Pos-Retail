@@ -1,0 +1,515 @@
+{
+  "entities": {
+    "StoreProfile": {
+      "title": "StoreProfile",
+      "description": "Profil toko, pengaturan struk, pajak, dan poin member.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "receiptFooter": { "type": "string", "maxLength": 240 },
+        "taxEnabled": { "type": "boolean" },
+        "taxRate": { "type": "number" },
+        "pointsPerRupiah": { "type": "number" },
+        "paperSize": { "type": "string", "enum": ["58mm", "80mm"] },
+        "demoSeeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "taxEnabled", "taxRate", "pointsPerRupiah", "paperSize", "createdAt", "updatedAt"]
+    },
+    "Branch": {
+      "title": "Branch",
+      "description": "Data cabang atau outlet toko.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "isMain": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["aktif", "nonaktif"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "name", "isMain", "status", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Kategori produk barang.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "createdAt", "updatedAt"]
+    },
+    "Unit": {
+      "title": "Unit",
+      "description": "Satuan barang (Pcs, Pack, Dus, Kg, Liter, dll.).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "shortName": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "shortName", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Master barang dengan barcode, harga grosir bertingkat, dan multi-satuan.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "barcode": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "categoryName": { "type": "string", "maxLength": 80 },
+        "unitName": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "purchasePrice": { "type": "number" },
+        "sellPrice": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "wholesaleMinQty": { "type": "number" },
+        "multiUnits": { "type": "array" },
+        "stock": { "type": "number" },
+        "minStock": { "type": "number" },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "rackLocation": { "type": "string", "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 120000 },
+        "isService": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["aktif", "nonaktif"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "sku", "name", "unitName", "purchasePrice", "sellPrice", "stock", "minStock", "status", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Data pelanggan dan member dengan poin dan saldo piutang.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "memberType": { "type": "string", "enum": ["umum", "member", "grosir"] },
+        "discountPercent": { "type": "number" },
+        "points": { "type": "number" },
+        "receivableBalance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "name", "memberType", "discountPercent", "points", "receivableBalance", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Data pemasok barang dan saldo hutang.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "payableBalance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "name", "payableBalance", "createdAt", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Data karyawan dan hak akses menu.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "username": { "type": "string", "maxLength": 60 },
+        "passwordHash": { "type": "string", "maxLength": 256 },
+        "role": { "type": "string", "enum": ["owner", "admin", "kasir", "gudang"] },
+        "phone": { "type": "string", "maxLength": 40 },
+        "pin": { "type": "string", "maxLength": 10 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "permissions": { "type": "array" },
+        "status": { "type": "string", "enum": ["aktif", "nonaktif"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "role", "status", "createdAt", "updatedAt"]
+    },
+    "SalesRep": {
+      "title": "SalesRep",
+      "description": "Data sales / tenaga penjual dan komisi.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "commissionPercent": { "type": "number" },
+        "status": { "type": "string", "enum": ["aktif", "nonaktif"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "name", "commissionPercent", "status", "createdAt", "updatedAt"]
+    },
+    "PurchaseOrder": {
+      "title": "PurchaseOrder",
+      "description": "Pesanan pembelian (PO) ke supplier sebelum barang masuk.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "poNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 120 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "expectedDate": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["draft", "dipesan", "diterima", "batal"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "orderedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "poNo", "branchId", "supplierName", "items", "subtotal", "status", "orderedAt", "createdAt", "updatedAt"]
+    },
+    "BranchTransfer": {
+      "title": "BranchTransfer",
+      "description": "Mutasi / transfer stok antar cabang atau gudang.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "transferNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "fromBranchId": { "type": "string", "maxLength": 128 },
+        "fromBranchName": { "type": "string", "maxLength": 120 },
+        "toBranchId": { "type": "string", "maxLength": 128 },
+        "toBranchName": { "type": "string", "maxLength": 120 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "qty": { "type": "number" },
+        "unitName": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["dikirim", "diterima"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "transferredAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "transferNo", "fromBranchId", "fromBranchName", "toBranchId", "toBranchName", "productId", "productName", "qty", "unitName", "status", "transferredAt", "createdAt", "updatedAt"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Catatan absensi masuk/pulang karyawan.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "employeeId": { "type": "string", "maxLength": 128 },
+        "employeeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 20 },
+        "clockIn": { "type": "string", "maxLength": 20 },
+        "clockOut": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["hadir", "izin", "sakit", "terlambat"] },
+        "note": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "employeeId", "employeeName", "date", "clockIn", "status", "createdAt", "updatedAt"]
+    },
+    "CashAccount": {
+      "title": "CashAccount",
+      "description": "Akun kas dan pos biaya operasional.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "type": { "type": "string", "enum": ["kas", "bank", "ewallet", "biaya"] },
+        "balance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "name", "type", "balance", "createdAt", "updatedAt"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Transaksi penjualan kasir (POS).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "invoiceNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "branchName": { "type": "string", "maxLength": 120 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "cashierName": { "type": "string", "maxLength": 120 },
+        "salesRepId": { "type": "string", "maxLength": 128 },
+        "salesRepName": { "type": "string", "maxLength": 120 },
+        "commissionAmount": { "type": "number" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountTotal": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "costTotal": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "changeAmount": { "type": "number" },
+        "remainingAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["tunai", "transfer", "qris", "ewallet", "piutang"] },
+        "paymentStatus": { "type": "string", "enum": ["lunas", "belum_lunas", "retur"] },
+        "dueDate": { "type": "string", "maxLength": 30 },
+        "pointsEarned": { "type": "number" },
+        "pointsUsed": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "soldAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "invoiceNo", "branchId", "customerName", "cashierName", "items", "subtotal", "discountTotal", "taxAmount", "grandTotal", "costTotal", "paidAmount", "changeAmount", "remainingAmount", "paymentMethod", "paymentStatus", "soldAt", "createdAt", "updatedAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Transaksi pembelian stok dari supplier.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "invoiceNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "deptCode": { "type": "string", "maxLength": 20 },
+        "poNo": { "type": "string", "maxLength": 60 },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "supplierName": { "type": "string", "maxLength": 120 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountPct": { "type": "number" },
+        "discountTotal": { "type": "number" },
+        "ppnMode": { "type": "string", "enum": ["include", "exclude", "non"] },
+        "taxAmount": { "type": "number" },
+        "otherFee": { "type": "number" },
+        "dpPo": { "type": "number" },
+        "depositUsed": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "remainingAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["tunai", "transfer", "hutang"] },
+        "paymentStatus": { "type": "string", "enum": ["lunas", "belum_lunas", "retur"] },
+        "dueDate": { "type": "string", "maxLength": 30 },
+        "note": { "type": "string", "maxLength": 300 },
+        "purchasedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "invoiceNo", "branchId", "supplierName", "items", "subtotal", "discountTotal", "grandTotal", "paidAmount", "remainingAmount", "paymentMethod", "paymentStatus", "purchasedAt", "createdAt", "updatedAt"]
+    },
+    "ReturnRecord": {
+      "title": "ReturnRecord",
+      "description": "Retur penjualan pelanggan dan retur pembelian ke supplier.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "returnNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "returnType": { "type": "string", "enum": ["penjualan", "pembelian"] },
+        "refInvoiceNo": { "type": "string", "maxLength": 60 },
+        "refId": { "type": "string", "maxLength": 128 },
+        "partnerName": { "type": "string", "maxLength": 120 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 300 },
+        "refundMethod": { "type": "string", "enum": ["tunai", "transfer", "potong_saldo"] },
+        "returnedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "returnNo", "returnType", "partnerName", "branchId", "items", "totalAmount", "refundMethod", "returnedAt", "createdAt", "updatedAt"]
+    },
+    "CashFlow": {
+      "title": "CashFlow",
+      "description": "Arus kas masuk dan kas keluar operasional toko.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "refNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "flowType": { "type": "string", "enum": ["masuk", "keluar"] },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "accountName": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 80 },
+        "amount": { "type": "number" },
+        "description": { "type": "string", "maxLength": 300 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "transactedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "refNo", "flowType", "accountName", "category", "amount", "branchId", "transactedAt", "createdAt", "updatedAt"]
+    },
+    "DebtPayment": {
+      "title": "DebtPayment",
+      "description": "Catatan pelunasan / angsuran hutang supplier dan piutang pelanggan.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "refNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "debtType": { "type": "string", "enum": ["piutang", "hutang"] },
+        "refDocId": { "type": "string", "maxLength": 128 },
+        "refInvoiceNo": { "type": "string", "maxLength": 60 },
+        "partnerId": { "type": "string", "maxLength": 128 },
+        "partnerName": { "type": "string", "maxLength": 120 },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["tunai", "transfer", "qris"] },
+        "note": { "type": "string", "maxLength": 240 },
+        "paidAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "refNo", "debtType", "refDocId", "partnerName", "amount", "paymentMethod", "paidAt", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Log mutasi, stok opname, dan pemakaian barang toko.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "refNo": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "movementType": { "type": "string", "enum": ["masuk", "keluar", "opname", "pemakaian", "retur"] },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "qtyChange": { "type": "number" },
+        "stockBefore": { "type": "number" },
+        "stockAfter": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 240 },
+        "operatorName": { "type": "string", "maxLength": 120 },
+        "movedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "refNo", "movementType", "productId", "productName", "branchId", "qtyChange", "stockBefore", "stockAfter", "movedAt", "createdAt", "updatedAt"]
+    },
+    "CashierShift": {
+      "title": "CashierShift",
+      "description": "Sesi buka/tutup laci kasir (Cash Drawer reconciliation).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "cashierName": { "type": "string", "maxLength": 120 },
+        "branchId": { "type": "string", "maxLength": 128 },
+        "openedAt": { "type": "string", "maxLength": 40 },
+        "closedAt": { "type": "string", "maxLength": 40 },
+        "openingCash": { "type": "number" },
+        "cashSales": { "type": "number" },
+        "nonCashSales": { "type": "number" },
+        "cashIn": { "type": "number" },
+        "cashOut": { "type": "number" },
+        "expectedCash": { "type": "number" },
+        "actualCash": { "type": "number" },
+        "difference": { "type": "number" },
+        "status": { "type": "string", "enum": ["buka", "tutup"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "cashierName", "branchId", "openedAt", "openingCash", "cashSales", "nonCashSales", "cashIn", "cashOut", "expectedCash", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/StoreProfile" },
+      "description": "Profil dan pengaturan toko per akun pemilik."
+    },
+    "/stores/{storeId}/branches/{branchId}": {
+      "schema": { "$ref": "#/entities/Branch" },
+      "description": "Daftar cabang / outlet toko."
+    },
+    "/stores/{storeId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Daftar kategori produk."
+    },
+    "/stores/{storeId}/units/{unitId}": {
+      "schema": { "$ref": "#/entities/Unit" },
+      "description": "Daftar satuan barang."
+    },
+    "/stores/{storeId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Master barang dan inventaris stok."
+    },
+    "/stores/{storeId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Data pelanggan dan member."
+    },
+    "/stores/{storeId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Data supplier pemasok."
+    },
+    "/stores/{storeId}/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Data karyawan dan hak akses."
+    },
+    "/stores/{storeId}/salesReps/{salesRepId}": {
+      "schema": { "$ref": "#/entities/SalesRep" },
+      "description": "Data tenaga penjual / sales dan komisi."
+    },
+    "/stores/{storeId}/purchaseOrders/{poId}": {
+      "schema": { "$ref": "#/entities/PurchaseOrder" },
+      "description": "Pesanan pembelian (PO) ke supplier."
+    },
+    "/stores/{storeId}/branchTransfers/{transferId}": {
+      "schema": { "$ref": "#/entities/BranchTransfer" },
+      "description": "Transfer / mutasi stok antar cabang."
+    },
+    "/stores/{storeId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/Attendance" },
+      "description": "Absensi karyawan harian."
+    },
+    "/stores/{storeId}/cashAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/CashAccount" },
+      "description": "Akun kas, bank, e-wallet, dan pos biaya."
+    },
+    "/stores/{storeId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Transaksi penjualan kasir."
+    },
+    "/stores/{storeId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Transaksi pembelian stok."
+    },
+    "/stores/{storeId}/returns/{returnId}": {
+      "schema": { "$ref": "#/entities/ReturnRecord" },
+      "description": "Catatan retur penjualan dan pembelian."
+    },
+    "/stores/{storeId}/cashFlows/{cashFlowId}": {
+      "schema": { "$ref": "#/entities/CashFlow" },
+      "description": "Arus kas masuk dan keluar."
+    },
+    "/stores/{storeId}/debtPayments/{debtPaymentId}": {
+      "schema": { "$ref": "#/entities/DebtPayment" },
+      "description": "Riwayat pelunasan hutang dan piutang."
+    },
+    "/stores/{storeId}/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Mutasi dan penyesuaian stok opname."
+    },
+    "/stores/{storeId}/shifts/{shiftId}": {
+      "schema": { "$ref": "#/entities/CashierShift" },
+      "description": "Rekap shift dan tutup laci kasir."
+    },
+    "/stores/{storeId}/moduleRecords/{recordId}": {
+      "schema": { "type": "object" },
+      "description": "Catatan modul RFD Retail (Biaya, Lainnya, PPOB, Website, Akun Pelanggan, E-Receipt, Angsuran, Giro, Servis, BRILink, Gadai, Tabungan, Voucher, Kasbon, Selisih Kas, Gaji, Point, Marketplace, Tiket, Chat, Referral, Promo, Sales Order, Trade-In, Perakitan, Konsinyasi, Pengiriman, Serial Number, History Harga, Item Masuk/Keluar, Penomoran Otomatis)."
+    },
+    "/stores/{storeId}/activityLogs/{logId}": {
+      "schema": { "type": "object" },
+      "description": "Histori aktivitas program dan audit log user."
+    }
+  }
+}

@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-num: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Outfit", "Plus Jakarta Sans", ui-monospace, SFMono-Regular, monospace;
+  --color-brand: #126AB2;
+  --color-brand-hover: #0E5590;
+  --color-brand-soft: #EDF5FC;
+  --color-brand-pink: #EC248C;
+  --color-brand-yellow: #FDD604;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #F6F8FB;
+    color: #0F172A;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.font-num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@keyframes rfd-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-rfd-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: rfd-marquee var(--marquee-duration, 24s) linear infinite;
+}
+
+.animate-rfd-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rfd-marquee,
+  .rfd-logo-animated,
+  .rfd-logo-display-flick {
+    animation: none;
+  }
+}
+
+@keyframes rfd-logo-float {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 2px 6px rgba(18, 106, 178, 0.16));
+  }
+  50% {
+    transform: translateY(-2px) scale(1.025);
+    filter: drop-shadow(0 6px 14px rgba(236, 36, 140, 0.24));
+  }
+}
+
+@keyframes rfd-logo-flick {
+  0%,
+  100% {
+    transform: perspective(720px) rotateY(0deg) rotateZ(0deg) translateX(0px) scale(1);
+    filter: drop-shadow(0 2px 6px rgba(18, 106, 178, 0.18));
+  }
+  12% {
+    transform: perspective(720px) rotateY(-24deg) rotateZ(-4deg) translateX(-4px) scale(1.04);
+    filter: drop-shadow(-3px 4px 10px rgba(253, 214, 4, 0.36));
+  }
+  24% {
+    transform: perspective(720px) rotateY(8deg) rotateZ(1.5deg) translateX(1px) scale(1.01);
+  }
+  38% {
+    transform: perspective(720px) rotateY(0deg) rotateZ(0deg) translateX(0px) scale(1);
+  }
+  52% {
+    transform: perspective(720px) rotateY(24deg) rotateZ(4deg) translateX(4px) scale(1.04);
+    filter: drop-shadow(3px 4px 10px rgba(236, 36, 140, 0.36));
+  }
+  64% {
+    transform: perspective(720px) rotateY(-8deg) rotateZ(-1.5deg) translateX(-1px) scale(1.01);
+  }
+  78% {
+    transform: perspective(720px) rotateY(0deg) rotateZ(0deg) translateX(0px) scale(1);
+  }
+}
+
+.rfd-logo-animated {
+  animation: rfd-logo-float 3.4s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.rfd-logo-display-flick {
+  animation: rfd-logo-flick 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, filter;
+  transform-origin: center center;
+}
+
+/* Custom thin scrollbars for dense workspace tables */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Print layout for thermal receipts, faktur penjualan, labels, and formal reports */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-area {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  body.has-print-portal #root {
+    display: none !important;
+  }
+
+  body.has-print-portal #print-portal {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body.has-print-portal #print-portal .rfd-print-entry[data-print-active="false"] {
+    display: none !important;
+  }
+
+  [data-pdf-sheet="true"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  [data-pdf-sheet="true"] table {
+    width: 100% !important;
+  }
+
+  [data-pdf-sheet="true"] thead {
+    display: table-header-group !important;
+  }
+
+  [data-pdf-sheet="true"] tfoot {
+    display: table-row-group !important;
+  }
+
+  [data-pdf-sheet="true"] tr,
+  [data-pdf-role="signature"],
+  [data-pdf-role="section-meta"],
+  [data-pdf-avoid-break] {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  [data-pdf-role="footer"] {
+    display: none !important;
+  }
+
+  .print-barcode-grid {
+    display: grid !important;
+    grid-template-columns: var(--barcode-cols, repeat(3, minmax(0, 1fr))) !important;
+    gap: 3mm !important;
+    width: 100% !important;
+  }
+
+  .print-barcode-card,
+  .print-shelf-tag {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+#print-portal {
+  display: none;
+}
+

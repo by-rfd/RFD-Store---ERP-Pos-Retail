@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RFD Store">
+  <rect width="512" height="512" rx="108" fill="#126AB2" />
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="#FFFFFF" opacity="0.1" />
+  <g transform="translate(88, 134)">
+    <path d="M16 142 L116 42 Q144 14 172 42 L214 84 L172 126 L144 98 L60 182 Z" fill="#FFFFFF" />
+    <path d="M180 120 L236 64 Q264 36 292 64 L320 92 Q348 120 320 148 L224 244 Q196 272 168 244 L126 202 L168 160 L196 188 L272 112 L252 92 L222 122 Z" fill="#EC248C" />
+    <rect x="96" y="182" width="54" height="54" rx="10" transform="rotate(45 123 209)" fill="#FDD604" />
+  </g>
+</svg>

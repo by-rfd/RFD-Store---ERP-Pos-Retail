@@ -1,0 +1,6 @@
+{
+  "name": "RFD Retail — RFD Store",
+  "description": "Aplikasi kasir (POS), manajemen stok multi-satuan, perakitan, konsinyasi, website order, RFDLink, hutang piutang, dan pembukuan toko terintegrasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
